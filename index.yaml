@@ -2,6 +2,25 @@ apiVersion: v1
 entries:
   fmi-cronjobs:
   - apiVersion: v2
+    created: "2026-12-01T16:12:44.0046461Z"
+    description: Helm chart for defining multiple CronJobs
+    digest: dd4b80fd1fdeb0a0948118f52385d18071f6bad901da7a61aa33efdf162d96e7
+    home: https://github.com/fmidev/helm-charts
+    keywords:
+    - fmi
+    - cronjob
+    - batch
+    - scheduled
+    maintainers:
+    - email: admin@weatherproof.fi
+      name: fmi-build-bot
+      url: https://github.com/fmi-build-bot
+    name: fmi-cronjobs
+    type: application
+    urls:
+    - https://github.com/fmidev/helm-charts/releases/download/fmi-cronjobs-0.5.0/fmi-cronjobs-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
     created: "2026-11-13T08:23:11.662674305Z"
     description: Helm chart for defining multiple CronJobs
     digest: 6e84432a8e9daa424d6729851cbfb7a950ef20623beae81643a4dc01db016aae
@@ -7421,4 +7440,4 @@ entries:
     urls:
     - https://github.com/fmidev/helm-charts/releases/download/snwc-bc-1.0.0/snwc-bc-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-27T09:26:15.910669116Z"
+generated: "2026-12-01T16:12:44.005604977Z"
