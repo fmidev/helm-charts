@@ -1,6 +1,8 @@
 apiVersion: v2
 name: fmi-rpm-repo-api
 description: Provide Helm chart for rpm repo api
+maintainers:
+  - name: fmi-build-bot
 
 # A chart can be either an 'application' or a 'library' chart.
 #
