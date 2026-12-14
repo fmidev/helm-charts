@@ -5868,6 +5868,18 @@ entries:
   job-service-account:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-14T14:17:17.647217328Z"
+    description: This chart creates a serviceaccount that can launch jobs
+    digest: 27443104c5d6b4cb38212e40f8a200516a91d4dfcae4e61ef24d83a3880b5d80
+    maintainers:
+    - name: fmi-build-bot
+    name: job-service-account
+    type: application
+    urls:
+    - https://github.com/fmidev/helm-charts/releases/download/job-service-account-1.0.2/job-service-account-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2024-02-16T06:40:13.605314327Z"
     description: This chart creates a serviceaccount that can launch jobs
     digest: b0bc37298ca8730dd9288e24d614c8a9bfd7333a739c5b3b0af08c87dd0396f0
@@ -7440,4 +7452,4 @@ entries:
     urls:
     - https://github.com/fmidev/helm-charts/releases/download/snwc-bc-1.0.0/snwc-bc-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-01T16:12:44.005604977Z"
+generated: "2026-12-14T14:17:17.64793158Z"
