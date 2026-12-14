@@ -1,6 +1,8 @@
 apiVersion: v2
 name: job-service-account
 description: This chart creates a serviceaccount that can launch jobs
+maintainers:
+  - name: fmi-build-bot
 
 # A chart can be either an 'application' or a 'library' chart.
 #

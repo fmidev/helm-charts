@@ -1,6 +1,3 @@
 serviceAccount:
   name: robot
   createToken: true
-
-maintainers:
-  name: FMI STU
