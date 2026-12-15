@@ -251,6 +251,34 @@ smartmetConf:
     - timeseries
     - wms
 
+  # OpenTelemetry export: one trace span per request and the cache
+  # statistics as metrics, pushed over OTLP/HTTP. Needs an image built with
+  # smartmet-library-spine 26.11.10 or later; older images ignore the block.
+  # Off by default. The names are spine's own (the "opentelemetry" group of
+  # smartmet.conf).
+  opentelemetry:
+    enabled: false
+    # OTLP/HTTP base URL; /v1/traces and /v1/metrics are appended. The
+    # default is the collector of the SmartMet RKE2 monitoring stack.
+    endpoint: "http://otel-collector.monitoring.svc:4318"
+    # service.name of the telemetry. Empty: the release's full name.
+    service_name: ""
+    # service.version. Empty: the image tag, or the chart appVersion.
+    service_version: ""
+    # Export a span per request. Set false when the endpoint accepts only
+    # metrics, such as Prometheus' own OTLP receiver.
+    traces: true
+    # Push the cache statistics every this many seconds; 0 sends none.
+    metrics_interval_s: 60
+    # Export timeout.
+    timeout_ms: 10000
+    # Batch spans (true) or send each as it ends (false).
+    batch: true
+    batch_max_queue_size: 2048
+    batch_schedule_delay_ms: 5000
+    # Extra HTTP headers on every export, e.g. {Authorization: "Bearer ..."}.
+    headers: {}
+
   # EDR plugin configuration override.
   #
   # Empty (default) -> the image's bundled /etc/smartmet/plugins/edr.conf
