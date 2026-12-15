@@ -61,7 +61,7 @@ spec:
     dockerfile: |
       FROM finraos/yum-nginx-api:latest
       RUN echo "upload_dir: /repo/{{ .Values.repo.path }}" > /yumapi.yaml
-      CMD /yumapi
+      CMD umask 002 && /yumapi
 
     type: Git
   strategy:
