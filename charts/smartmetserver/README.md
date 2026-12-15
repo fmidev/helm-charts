@@ -410,6 +410,17 @@ The following table lists the configurable parameters of the Smartmetserver char
 | `smartmetConf.pools.slowpool.maxrequeuesize` | Maximum requeue size for slow pool | `100` |
 | `smartmetConf.pools.fastpool.maxthreads` | Maximum threads for fast pool | `24` |
 | `smartmetConf.pools.fastpool.maxrequeuesize` | Maximum requeue size for fast pool | `100` |
+| `smartmetConf.opentelemetry.enabled` | Export a trace span per request and the cache statistics over OTLP/HTTP (image with smartmet-library-spine 26.11.10 or later) | `false` |
+| `smartmetConf.opentelemetry.endpoint` | OTLP/HTTP base URL (`/v1/traces` and `/v1/metrics` are appended) | `"http://otel-collector.monitoring.svc:4318"` |
+| `smartmetConf.opentelemetry.service_name` | `service.name` of the telemetry (empty: the release's full name) | `""` |
+| `smartmetConf.opentelemetry.service_version` | `service.version` (empty: the image tag, or the chart appVersion) | `""` |
+| `smartmetConf.opentelemetry.traces` | Export a span per request (false for a metrics-only endpoint) | `true` |
+| `smartmetConf.opentelemetry.metrics_interval_s` | Push the cache statistics every this many seconds (0: none) | `60` |
+| `smartmetConf.opentelemetry.timeout_ms` | Export timeout | `10000` |
+| `smartmetConf.opentelemetry.batch` | Batch spans (false: send each as it ends) | `true` |
+| `smartmetConf.opentelemetry.batch_max_queue_size` | Spans queued for the next batch | `2048` |
+| `smartmetConf.opentelemetry.batch_schedule_delay_ms` | Delay between batches | `5000` |
+| `smartmetConf.opentelemetry.headers` | Extra HTTP headers on every export | `{}` |
 | `smartmetConf.engines` | List of engines to enable (avi engine is listed by default and uses the image's stub config unless `smartmetConf.avi.enabled` is true) | `[avi, sputnik, contour, geonames, gis, querydata, grid, observation]` |
 | `smartmetConf.plugins` | List of plugins to enable (add `avi` here too to enable the avi plugin alongside `smartmetConf.avi.enabled`) | `[autocomplete, download, edr, timeseries, wms]` |
 | `smartmetConf.querydata` | QueryData engine configuration (supports structured, raw, or legacy string format) | See below |

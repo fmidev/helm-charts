@@ -64,3 +64,30 @@ data:
         };
         {{- end }}
     };
+    {{- with .Values.smartmetConf.opentelemetry }}
+    {{- if .enabled }}
+
+    // OpenTelemetry export (smartmetConf.opentelemetry)
+    opentelemetry:
+    {
+        enabled = true;
+        endpoint = {{ .endpoint | quote }};
+        service_name = {{ .service_name | default (include "smartmetserver.fullname" $) | quote }};
+        service_version = {{ .service_version | default $.Values.image.tag | default $.Chart.AppVersion | quote }};
+        traces = {{ .traces }};
+        metrics_interval_s = {{ .metrics_interval_s | int }};
+        timeout_ms = {{ .timeout_ms | int }};
+        batch = {{ .batch }};
+        batch_max_queue_size = {{ .batch_max_queue_size | int }};
+        batch_schedule_delay_ms = {{ .batch_schedule_delay_ms | int }};
+        {{- if .headers }}
+        headers:
+        {
+            {{- range $name, $value := .headers }}
+            {{ $name }} = {{ $value | quote }};
+            {{- end }}
+        };
+        {{- end }}
+    };
+    {{- end }}
+    {{- end }}
