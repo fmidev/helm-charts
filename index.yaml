@@ -6908,6 +6908,33 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 26.01.14
+    created: "2026-12-28T06:58:41.232687605Z"
+    description: A Helm chart to deploy SmartMet Server for Kubernetes
+    digest: 7c8e6f517a35f8501f1f55ff10c8921658de8d5f7d64258606d32203b537a537
+    home: https://github.com/fmidev/helm-charts
+    keywords:
+    - smartmet
+    - weather
+    - meteorology
+    - forecast
+    - api
+    maintainers:
+    - email: mikko.rauhala@fmi.fi
+      name: mrauhala
+    name: smartmetserver
+    sources:
+    - https://github.com/fmidev/helm-charts
+    - https://github.com/fmidev/smartmet-server
+    type: application
+    urls:
+    - https://github.com/fmidev/helm-charts/releases/download/smartmetserver-1.9.12/smartmetserver-1.9.12.tgz
+    version: 1.9.12
+  - annotations:
+      artifacthub.io/category: web-applications
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+    apiVersion: v2
+    appVersion: 26.01.14
     created: "2026-05-07T21:36:10.129847208Z"
     description: A Helm chart to deploy SmartMet Server for Kubernetes
     digest: 1c3a83ea97c869a104b4a77c947180294843e77ef652b14925f4766c2c7b0e6c
@@ -7464,4 +7491,4 @@ entries:
     urls:
     - https://github.com/fmidev/helm-charts/releases/download/snwc-bc-1.0.0/snwc-bc-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-15T08:59:58.456864842Z"
+generated: "2026-12-28T06:58:41.233708505Z"
