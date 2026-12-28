@@ -441,9 +441,9 @@ The following table lists the configurable parameters of the Smartmetserver char
 | `smartmetConf.avi.plugin.message.maxrangedays` | Plugin: max query time range (days, 0 = unlimited) | `31` |
 | `smartmetConf.avi.plugin.multiplelocationoptions` | Allow multiple location options per query | `true` |
 | `smartmetserver.resources` | Resource limits and requests for the container | See below |
-| `smartmetserver.resources.limits.memory` | Memory limit for the container | `4Gi` |
+| `smartmetserver.resources.limits.memory` | Memory limit for the container | `8Gi` |
 | `smartmetserver.resources.limits.cpu` | CPU limit for the container | `2` |
-| `smartmetserver.resources.requests.memory` | Memory request for the container | `2Gi` |
+| `smartmetserver.resources.requests.memory` | Memory request for the container | `3Gi` |
 | `smartmetserver.resources.requests.cpu` | CPU request for the container | `0.5` |
 | `securityContext.pod.runAsNonRoot` | Enforce non-root execution at pod level | `true` |
 | `securityContext.pod.runAsUser` | User ID for pod security context | `65534` |
@@ -561,12 +561,17 @@ The chart includes default resource limits and requests optimized for typical Sm
 smartmetserver:
   resources:
     limits:
-      memory: 4Gi
+      memory: 8Gi
       cpu: "2"
     requests:
       cpu: "0.5"
-      memory: 2Gi
+      memory: 3Gi
 ```
+
+The memory limit leaves room for the caches. The WMS image cache alone may
+grow to 4 GiB (the plugin's default), on top of the querydata and the other
+caches, which keep about 2-3 GiB in a long-running pod. With a 4 GiB limit a
+pod that fills its image cache is killed for running out of memory.
 
 ### Custom Resource Configuration
 
@@ -574,7 +579,7 @@ smartmetserver:
 ```bash
 helm upgrade --install smartmetserver fmi/smartmetserver \
   --namespace smartmetserver --create-namespace \
-  --set smartmetserver.resources.limits.memory=8Gi \
+  --set smartmetserver.resources.limits.memory=12Gi \
   --set smartmetserver.resources.limits.cpu=4 \
   --set smartmetserver.resources.requests.memory=4Gi \
   --set smartmetserver.resources.requests.cpu=1
@@ -585,7 +590,7 @@ helm upgrade --install smartmetserver fmi/smartmetserver \
 smartmetserver:
   resources:
     limits:
-      memory: 8Gi
+      memory: 12Gi
       cpu: "4"
     requests:
       memory: 4Gi

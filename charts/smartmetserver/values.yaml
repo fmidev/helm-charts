@@ -26,14 +26,17 @@ smartmetserver:
     initialDelaySeconds: 10
     periodSeconds: 10
     failureThreshold: 5
-  # Resource limits and requests for the container
+  # Resource limits and requests for the container. The memory limit leaves
+  # room for the caches: the WMS image cache alone may grow to 4 GiB (the
+  # plugin's default), on top of the querydata and the other caches, which
+  # keep about 2-3 GiB in a long-running pod.
   resources:
     limits:
-      memory: 4Gi
+      memory: 8Gi
       cpu: "2"
     requests:
       cpu: "0.5"
-      memory: 2Gi
+      memory: 3Gi
 
 # Security configuration
 securityContext:
